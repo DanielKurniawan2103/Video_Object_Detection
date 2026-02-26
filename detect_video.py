@@ -6,13 +6,14 @@ import os
 def main():
     parser = argparse.ArgumentParser(description="YOLOv8 Video Object Detection")
     parser.add_argument("--input", type=str, required=True, help="Path to input video")
-    parser.add_argument("--output", type=str, default="output.mp4", help="Path to save output video")
-    parser.add_argument("--model", type=str, default="yolov8n.pt", help="YOLOv8 model file")
+    parser.add_argument("--output", type=str, default="Videos/output.mp4", help="Path to save output video")
+    parser.add_argument("--model", type=str, default="Models/yolov8n-seg.pt", help="YOLOv8 model file")
     parser.add_argument("--conf", type=float, default=0.25, help="Confidence threshold")
     args = parser.parse_args()
 
     # Load YOLOv8 model
     model = YOLO(args.model)
+    model.info()
 
     # Open video
     cap = cv2.VideoCapture(args.input)
@@ -35,7 +36,7 @@ def main():
             break
 
         # Run YOLOv8 inference
-        results = model(frame, conf=args.conf)
+        results = model(frame, conf=args.conf, verbose=False)
 
         # Draw results on frame
         annotated_frame = results[0].plot()
