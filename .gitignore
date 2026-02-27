@@ -1,5 +1,9 @@
 *.mp4
 *.html
 *.Identifier
+*.png
+*.yaml
+*.csv
+*.jpg
 Dataset/
 myenv/
