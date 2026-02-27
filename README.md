@@ -99,6 +99,7 @@ YOLOv8 will automatically use GPU if available.
 
 ---
 
-## License
+## Conversion 
 
-MIT License
+    yolo export model=Models/yolov8n-seg.pt format=onnx opset=12 simplify=False
+    python -m onnxslim Models/yolov8n-seg.onnx Models/yolov8n-seg-slim.onnx
