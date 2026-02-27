@@ -2,3 +2,6 @@ ultralytics
 opencv-python
 torch
 torchvision
+onnx 
+onnxruntime 
+onnx-simplifier
